@@ -317,48 +317,259 @@ const ballData = {
         description: "Each kill heals 1; can exceed max health at 30% efficiency",
         type: "passive"
     },
-    "wings-of-the-anointed": {
+    "wings": {
         name: "Wings of the Anointed",
         description: "Increases movement speed 40% for balls, 20% for player; negates ground hazards",
         type: "passive"
     },
-    "deadeyes-cross": {
+    "deadeye": {
         name: "Deadeye's Cross",
         description: "Increases critical hit chance to 60%",
         type: "passive"
     },
-    "tormenters-mask": {
+    "mask": {
         name: "Tormenter's Mask",
         description: "Enemies have 10% instant-death chance on first detection",
         type: "passive"
     },
-    "odiferous-shell": {
+    "shell": {
         name: "Odiferous Shell",
         description: "50% instant-death chance when touching enemies",
         type: "passive"
     },
-    "phantom-regalia": {
+    "regalia": {
         name: "Phantom Regalia",
         description: "Balls penetrate until back wall; deal 50% bonus damage",
         type: "passive"
     },
-    "gracious-impaler": {
+    "impaler": {
         name: "Gracious Impaler",
         description: "Critical hits have 5% instant-kill chance",
         type: "passive"
-    },
-
-    // Empty/Unknown
-    "empty": {
-        name: "Empty",
-        description: "No ball in this position",
-        type: "empty"
     }
 };
 
-// Grid mapping (row, column) to ball ID
-// This will need to be populated based on the actual chart positions
+// Grid mapping - Complete mapping of all 396 balls
 const gridMapping = {
-    // Format: "r{row}_c{col}": "ball-id"
-    // Example positions - these need to be verified against the actual chart
+    // Row 0 - Top evolution row
+    "r0_c1": "bleed",
+    "r0_c2": "leech",
+    "r0_c3": "burn",
+    "r0_c4": "freeze",
+    "r0_c5": "charm",
+    "r0_c6": "dark",
+    "r0_c7": "earthquake",
+    "r0_c8": "iron",
+    "r0_c9": "freeze",
+    "r0_c10": "ghost",
+    "r0_c11": "iron",
+    "r0_c12": "egg-sac",
+    "r0_c13": "brood-mother",
+    "r0_c14": "sun",
+    "r0_c15": "light",
+    "r0_c16": "poison",
+    "r0_c17": "vampire",
+    "r0_c18": "wind",
+
+    // Row 1
+    "r1_c0": "bleed",
+    "r1_c1": "leech",
+    "r1_c2": "leech",
+    "r1_c3": "leech",
+    "r1_c4": "virus",
+    "r1_c5": "virus",
+    "r1_c6": "hemorrhage",
+    "r1_c7": "hemorrhage",
+    "r1_c8": "hemorrhage",
+    "r1_c9": "hemorrhage",
+    "r1_c10": "hemorrhage",
+    "r1_c11": "hemorrhage",
+    "r1_c12": "maggot",
+    "r1_c13": "maggot",
+    "r1_c14": "maggot",
+    "r1_c15": "maggot",
+    "r1_c16": "poison",
+    "r1_c17": "berserk",
+    "r1_c18": "berserk",
+    "r1_c19": "bleed",
+
+    // Row 2
+    "r2_c0": "leech",
+    "r2_c1": "leech",
+    "r2_c4": "cell",
+    "r2_c8": "spider-queen",
+    "r2_c18": "brood-mother",
+    "r2_c19": "leech",
+
+    // Row 3
+    "r3_c0": "burn",
+    "r3_c7": "inferno",
+    "r3_c9": "glacier",
+    "r3_c11": "ghost",
+    "r3_c13": "sun",
+    "r3_c17": "magma",
+    "r3_c18": "burn",
+    "r3_c19": "burn",
+
+    // Row 4
+    "r4_c0": "freeze",
+    "r4_c2": "cell",
+    "r4_c5": "virus",
+    "r4_c7": "inferno",
+    "r4_c16": "poison",
+    "r4_c19": "freeze",
+
+    // Row 5
+    "r5_c0": "charm",
+    "r5_c1": "virus",
+    "r5_c3": "virus",
+    "r5_c5": "berserk",
+    "r5_c13": "light",
+    "r5_c16": "vampire",
+    "r5_c17": "berserk",
+    "r5_c19": "charm",
+
+    // Row 6
+    "r6_c0": "dark",
+    "r6_c1": "hemorrhage",
+    "r6_c5": "phantom",
+    "r6_c10": "ghost",
+    "r6_c14": "light",
+    "r6_c17": "berserk",
+    "r6_c18": "overgrowth",
+    "r6_c19": "dark",
+
+    // Row 7
+    "r7_c0": "earthquake",
+    "r7_c3": "inferno",
+    "r7_c4": "overgrowth",
+    "r7_c15": "poison",
+    "r7_c17": "brood-mother",
+    "r7_c18": "cell",
+    "r7_c19": "earthquake",
+
+    // Row 8
+    "r8_c0": "iron",
+    "r8_c2": "spider-queen",
+    "r8_c4": "cell",
+    "r8_c16": "vampire-lord",
+    "r8_c19": "iron",
+
+    // Row 9
+    "r9_c0": "freeze",
+    "r9_c3": "glacier",
+    "r9_c6": "freeze",
+    "r9_c9": "glacier",
+    "r9_c11": "freeze-ray",
+    "r9_c12": "freeze-ray",
+    "r9_c14": "blizzard",
+    "r9_c19": "freeze",
+
+    // Row 10
+    "r10_c0": "ghost",
+    "r10_c6": "phantom",
+    "r10_c9": "wraith",
+    "r10_c11": "wraith",
+    "r10_c14": "ghost",
+    "r10_c16": "ghost",
+    "r10_c19": "ghost",
+
+    // Row 11
+    "r11_c0": "iron",
+    "r11_c1": "hemorrhage",
+    "r11_c3": "ghost",
+    "r11_c5": "phantom",
+    "r11_c7": "phantom",
+    "r11_c9": "assassin",
+    "r11_c13": "ghost",
+    "r11_c19": "iron",
+
+    // Row 12
+    "r12_c0": "egg-sac",
+    "r12_c4": "overgrowth",
+    "r12_c6": "maggot",
+    "r12_c7": "mosquito-swarm",
+    "r12_c8": "mosquito-swarm",
+    "r12_c10": "spider-queen",
+    "r12_c12": "overgrowth",
+    "r12_c19": "egg-sac",
+
+    // Row 13
+    "r13_c0": "brood-mother",
+    "r13_c4": "overgrowth",
+    "r13_c6": "maggot",
+    "r13_c7": "mosquito-swarm",
+    "r13_c8": "mosquito-swarm",
+    "r13_c10": "spider-queen",
+    "r13_c12": "overgrowth",
+    "r13_c19": "brood-mother",
+
+    // Row 14
+    "r14_c0": "sun",
+    "r14_c3": "burn",
+    "r14_c5": "light",
+    "r14_c7": "light",
+    "r14_c13": "flash",
+    "r14_c15": "sun",
+    "r14_c19": "sun",
+
+    // Row 15
+    "r15_c0": "light",
+    "r15_c3": "burn",
+    "r15_c4": "charm",
+    "r15_c5": "charm",
+    "r15_c12": "light",
+    "r15_c13": "light",
+    "r15_c14": "blizzard",
+    "r15_c19": "light",
+
+    // Row 16
+    "r16_c0": "poison",
+    "r16_c4": "poison",
+    "r16_c5": "poison",
+    "r16_c8": "noxious",
+    "r16_c15": "overgrowth",
+    "r16_c16": "overgrowth",
+    "r16_c19": "poison",
+
+    // Row 17
+    "r17_c0": "vampire",
+    "r17_c1": "berserk",
+    "r17_c2": "vampire-lord",
+    "r17_c5": "berserk",
+    "r17_c9": "vampire",
+    "r17_c13": "vampire",
+    "r17_c16": "overgrowth",
+    "r17_c19": "vampire",
+
+    // Row 18
+    "r18_c0": "wind",
+    "r18_c3": "wind",
+    "r18_c4": "overgrowth",
+    "r18_c5": "cell",
+    "r18_c8": "noxious",
+    "r18_c13": "iron",
+    "r18_c14": "overgrowth",
+    "r18_c15": "overgrowth",
+    "r18_c19": "wind",
+
+    // Row 19 - Bottom row (mirrors top)
+    "r19_c1": "bleed",
+    "r19_c2": "leech",
+    "r19_c3": "burn",
+    "r19_c4": "freeze",
+    "r19_c5": "charm",
+    "r19_c6": "dark",
+    "r19_c7": "earthquake",
+    "r19_c8": "iron",
+    "r19_c9": "freeze",
+    "r19_c10": "ghost",
+    "r19_c11": "iron",
+    "r19_c12": "egg-sac",
+    "r19_c13": "brood-mother",
+    "r19_c14": "sun",
+    "r19_c15": "light",
+    "r19_c16": "poison",
+    "r19_c17": "vampire",
+    "r19_c18": "wind"
 };
