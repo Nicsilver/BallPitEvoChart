@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 48px;
+    color: #ff6b35;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 4px;
+}
+
+header h2 {
+    font-size: 24px;
+    color: #ffa500;
+    margin-top: 10px;
+}
+
+.credit {
+    margin-top: 10px;
+    color: #888;
+    font-size: 14px;
+}
+
+.chart-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* Main Grid Styles */
+.main-grid {
+    background-color: #2a2a2a;
+    border: 4px solid #8b4513;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 2px;
+    position: relative;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.grid-cell {
+    aspect-ratio: 1;
+    background-color: #1a1a1a;
+    border: 1px solid #3a3a3a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.grid-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.grid-cell.empty {
+    background-color: #0f0f0f;
+}
+
+.grid-cell.empty::after {
+    content: '×';
+    color: #333;
+    font-size: 20px;
+}
+
+/* Hover Effects */
+.grid-cell.muted {
+    opacity: 0.15;
+    filter: grayscale(100%);
+}
+
+.grid-cell.highlighted {
+    opacity: 1;
+    filter: none;
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.8);
+    border-color: #ffa500;
+    z-index: 10;
+    background-color: #2a2a2a;
+}
+
+.grid-cell:hover {
+    transform: scale(1.15);
+    z-index: 20;
+}
+
+/* Instructions */
+.instructions {
+    text-align: center;
+    padding: 15px;
+    background-color: #2a2a2a;
+    border: 2px solid #8b4513;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.instructions p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Cell Info Display */
+.cell-info {
+    text-align: center;
+    padding: 15px;
+    background-color: #2a2a2a;
+    border: 2px solid #8b4513;
+    border-radius: 4px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-content {
+    color: #ffa500;
+    font-size: 16px;
+}
+
+#cellPosition {
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-grid {
+        max-width: 900px;
+    }
+
+    header h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-grid {
+        max-width: 600px;
+        gap: 1px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    header h2 {
+        font-size: 18px;
+    }
+
+    .grid-cell.empty::after {
+        font-size: 12px;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 165, 0, 0.8);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 165, 0, 1);
+    }
+}
+
+.grid-cell.highlighted {
+    animation: pulse 2s ease-in-out infinite;
+}
