@@ -8,6 +8,7 @@ An interactive web application displaying the Ball x Pit evolution chart with ro
 
 - **Interactive 20×20 Grid** - Displays all ball icons from the evolution chart
 - **Hover Highlighting** - Hover over any cell to highlight its entire row and column
+- **Ball Tooltips** - See ball names and descriptions when hovering
 - **Muted View** - Non-highlighted cells are dimmed and grayscaled for easy focus
 
 ## How to Use

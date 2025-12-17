@@ -1,6 +1,60 @@
 // Grid configuration
 const GRID_SIZE = 20; // 20x20 grid based on the image
 
+// Tooltip element
+const tooltip = document.getElementById('tooltip');
+
+// Get ball data for a grid position
+function getBallData(row, col) {
+    const key = `r${row}_c${col}`;
+    const ballId = gridMapping[key];
+
+    if (ballId && ballData[ballId]) {
+        return ballData[ballId];
+    }
+
+    // Return placeholder data for unmapped cells
+    return {
+        name: `Unknown Ball`,
+        description: `Position: Row ${row}, Column ${col}. Ball data not yet mapped.`,
+        type: "unknown"
+    };
+}
+
+// Show tooltip
+function showTooltip(event, row, col) {
+    const ball = getBallData(row, col);
+
+    tooltip.innerHTML = `
+        <div class="tooltip-title">${ball.name}</div>
+        <div class="tooltip-description">${ball.description}</div>
+        <div class="tooltip-type">${ball.type}</div>
+    `;
+
+    // Position tooltip near the cursor
+    const offsetX = 20;
+    const offsetY = 20;
+
+    tooltip.style.left = `${event.clientX + offsetX}px`;
+    tooltip.style.top = `${event.clientY + offsetY}px`;
+
+    tooltip.classList.add('show');
+}
+
+// Hide tooltip
+function hideTooltip() {
+    tooltip.classList.remove('show');
+}
+
+// Update tooltip position on mouse move
+function updateTooltipPosition(event) {
+    const offsetX = 20;
+    const offsetY = 20;
+
+    tooltip.style.left = `${event.clientX + offsetX}px`;
+    tooltip.style.top = `${event.clientY + offsetY}px`;
+}
+
 // Initialize the grid with real extracted icons
 function initGrid() {
     const mainGrid = document.getElementById('mainGrid');
@@ -39,6 +93,7 @@ function initGrid() {
             // Add hover event listeners
             cell.addEventListener('mouseenter', handleCellHover);
             cell.addEventListener('mouseleave', handleCellLeave);
+            cell.addEventListener('mousemove', handleCellMove);
 
             mainGrid.appendChild(cell);
         }
@@ -72,6 +127,14 @@ function handleCellHover(event) {
 
     // Update cell info display
     updateCellInfo(hoveredRow, hoveredCol);
+
+    // Show tooltip
+    showTooltip(event, hoveredRow, hoveredCol);
+}
+
+// Handle cell mouse move - update tooltip position
+function handleCellMove(event) {
+    updateTooltipPosition(event);
 }
 
 // Handle cell leave - remove all highlighting
@@ -86,6 +149,9 @@ function handleCellLeave() {
     if (cellPosition) {
         cellPosition.textContent = 'Hover over a cell to see its position';
     }
+
+    // Hide tooltip
+    hideTooltip();
 }
 
 // Update cell info display
